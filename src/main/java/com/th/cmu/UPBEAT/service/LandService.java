@@ -12,4 +12,5 @@ public interface LandService {
     Land createNewLand(List<Player> players) throws IOException;
     ResponseEntity<Land> getLandInfo(List<Player> playersforland) throws IOException;
     void parse(ResponseEntity<Player> playerInfo, List<Player> players) throws Parser.SyntaxError, EvalError, IOException, ActionCmd.ParsingInterruptedException;
+    void clearLands();
 }

@@ -16,4 +16,7 @@ public interface PlayerService {
 
     List<Player> getPlayersforland();
 
+    void clearPlayers();
+
+    void removePlayer(String name);
 }

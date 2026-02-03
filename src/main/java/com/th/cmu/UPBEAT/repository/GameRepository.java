@@ -62,6 +62,11 @@ public class GameRepository implements GameService{
         playersReady.incrementAndGet(); // Increment the count of ready players
     }
 
+    @Override
+    public void resetGame() {
+        playersReady.set(0);
+    }
+
     public synchronized void TurnRun(List<Player> players, Land l) throws Parser.SyntaxError, EvalError, IOException {
         System.out.println("process turn run");
         List<Player> playersIngame = new ArrayList<>(players);

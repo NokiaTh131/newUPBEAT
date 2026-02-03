@@ -28,9 +28,19 @@ public class UPBEATController {
         return this.playerservice.createNewPlayer(body);
     }
 
+    @GetMapping("/players")
+    public java.util.List<Player> getPlayers() {
+        return this.playerservice.getPlayersforland();
+    }
+
     @GetMapping("/player/{name}")
     public ResponseEntity<Player> getPlayer(@PathVariable("name") String name) {
         return this.playerservice.getPlayerInfo(name);
+    }
+
+    @DeleteMapping("/player/{name}")
+    public void deletePlayer(@PathVariable("name") String name) {
+        this.playerservice.removePlayer(name);
     }
 
     @PutMapping("/player/{name}/constructionplan")
@@ -66,6 +76,11 @@ public class UPBEATController {
         return this.gameService.getReady();
     }
 
-
+    @PostMapping("/reset")
+    public void resetGame() {
+        this.playerservice.clearPlayers();
+        this.landservice.clearLands();
+        this.gameService.resetGame();
+    }
 
 }

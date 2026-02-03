@@ -57,4 +57,18 @@ public class PlayerRepository implements PlayerService{
     public List<Player> getPlayersforland() {
         return playersforland;
     }
+
+    @Override
+    public void clearPlayers() {
+        players.clear();
+        playersforland.clear();
+    }
+
+    @Override
+    public void removePlayer(String name) {
+        if (players.containsKey(name)) {
+            Player p = players.remove(name);
+            playersforland.remove(p);
+        }
+    }
 }

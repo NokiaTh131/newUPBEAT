@@ -49,4 +49,9 @@ public class LandRepository implements LandService{
         PlayerTurn pt = new PlayerTurn();
         pt.executePlayerTurn(playerInfo.getBody(),lands.get(players), Objects.requireNonNull(playerInfo.getBody()).filePath);
     }
+
+    @Override
+    public void clearLands() {
+        lands.clear();
+    }
 }

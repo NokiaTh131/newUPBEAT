@@ -16,4 +16,5 @@ public interface GameService {
     void startState(int totalPlayers, List<Player> players, Land l) throws Parser.SyntaxError, EvalError, IOException;//wait till all player ready and process Turn
     void playerReady();//increase player till ready
     AtomicInteger getReady();
+    void resetGame();
 }
