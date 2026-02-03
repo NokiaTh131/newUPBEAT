@@ -35,14 +35,9 @@ class ExprParser implements Parser {
 
     public List<Expr> parsePlan() throws SyntaxError, EvalError {
         List<Expr> statements = new ArrayList<>();
-        try {
-            while (tkz.hasNextToken()) {
-                Expr statement = parseStatement();
-                statements.add(statement);
-            }
-
-        }catch (SyntaxError e) {
-            System.out.println("syntax are error please type again");
+        while (tkz.hasNextToken()) {
+            Expr statement = parseStatement();
+            statements.add(statement);
         }
         return statements;
     }
